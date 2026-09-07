@@ -1,0 +1,116 @@
+{
+  "base_config": "default.json",
+  "seeds": [7, 42, 2026, 3407, 12345],
+  "experiments": {
+    "fcda_gat": {},
+    "gcn_late_fusion": {
+      "model.message_passing": "gcn",
+      "model.use_edge_features": false,
+      "model.condition_local_on_field": false,
+      "model.pooling": "mean",
+      "model.condition_global_on_field": false
+    },
+    "gatv2_late_fusion": {
+      "model.message_passing": "attention",
+      "model.use_edge_features": true,
+      "model.condition_local_on_field": false,
+      "model.pooling": "attention",
+      "model.condition_global_on_field": false
+    },
+    "plain_gatv2_late_fusion": {
+      "model.message_passing": "attention",
+      "model.use_edge_features": false,
+      "model.condition_local_on_field": false,
+      "model.pooling": "attention",
+      "model.condition_global_on_field": false
+    },
+    "ablate_edge_features": {
+      "model.use_edge_features": false
+    },
+    "ablate_local_field": {
+      "model.condition_local_on_field": false
+    },
+    "ablate_global_field": {
+      "model.condition_global_on_field": false
+    },
+    "ablate_monotonic_loss": {
+      "training.monotonic_weight": 0.0
+    },
+    "ablate_cubic_symmetry": {
+      "data.crystal_symmetry": "none"
+    },
+    "full_node_features": {
+      "data.include_degree": true
+    },
+    "topology_degree_features": {
+      "data.topology_features": "degree"
+    },
+    "structural_node_features": {
+      "data.topology_features": "structural"
+    },
+    "volume_attention_pooling": {
+      "model.pooling": "volume_attention"
+    },
+    "field_virtual_node": {
+      "model.use_virtual_node": true
+    },
+    "structural_volume_virtual_node": {
+      "data.topology_features": "structural",
+      "model.pooling": "volume_attention",
+      "model.use_virtual_node": true
+    },
+    "positive_rate_integral": {
+      "model.output_parameterization": "positive_rate_integral",
+      "training.monotonic_weight": 0.0
+    },
+    "structural_volume_virtual_rate_integral": {
+      "data.topology_features": "structural",
+      "model.pooling": "volume_attention",
+      "model.use_virtual_node": true,
+      "model.output_parameterization": "positive_rate_integral",
+      "training.monotonic_weight": 0.0
+    },
+    "node_physics_proxy": {
+      "data.node_physics_proxy": true
+    },
+    "graph_physics_proxy": {
+      "data.graph_physics_proxy": true,
+      "model.graph_feature_dim": 1
+    },
+    "node_graph_physics_proxy": {
+      "data.node_physics_proxy": true,
+      "data.graph_physics_proxy": true,
+      "model.graph_feature_dim": 1
+    },
+    "structural_physics_virtual_rate_integral": {
+      "data.topology_features": "structural",
+      "data.node_physics_proxy": true,
+      "data.graph_physics_proxy": true,
+      "model.graph_feature_dim": 1,
+      "model.pooling": "volume_attention",
+      "model.use_virtual_node": true,
+      "model.output_parameterization": "positive_rate_integral",
+      "training.monotonic_weight": 0.0
+    },
+    "canonical_quat_edges": {
+      "data.edge_orientation_features": "canonical_quat",
+      "model.edge_input_dim": 14
+    },
+    "symmetry_orbit_edges": {
+      "data.edge_orientation_features": "symmetry_orbit",
+      "model.edge_input_dim": 24
+    },
+    "structural_physics_orbit_rate_integral": {
+      "data.topology_features": "structural",
+      "data.node_physics_proxy": true,
+      "data.graph_physics_proxy": true,
+      "data.edge_orientation_features": "symmetry_orbit",
+      "model.edge_input_dim": 24,
+      "model.graph_feature_dim": 1,
+      "model.pooling": "volume_attention",
+      "model.use_virtual_node": true,
+      "model.output_parameterization": "positive_rate_integral",
+      "training.monotonic_weight": 0.0
+    }
+  }
+}

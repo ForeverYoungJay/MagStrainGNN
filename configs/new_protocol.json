@@ -1,0 +1,76 @@
+{
+  "base_config": "default.json",
+  "seeds": [7, 42, 2026, 3407, 12345],
+  "experiments": {
+    "topology_degree_features": {
+      "data.topology_features": "degree"
+    },
+    "structural_node_features": {
+      "data.topology_features": "structural"
+    },
+    "volume_attention_pooling": {
+      "model.pooling": "volume_attention"
+    },
+    "field_virtual_node": {
+      "model.use_virtual_node": true
+    },
+    "structural_volume_virtual_node": {
+      "data.topology_features": "structural",
+      "model.pooling": "volume_attention",
+      "model.use_virtual_node": true
+    },
+    "positive_rate_integral": {
+      "model.output_parameterization": "positive_rate_integral",
+      "training.monotonic_weight": 0.0
+    },
+    "structural_volume_virtual_rate_integral": {
+      "data.topology_features": "structural",
+      "model.pooling": "volume_attention",
+      "model.use_virtual_node": true,
+      "model.output_parameterization": "positive_rate_integral",
+      "training.monotonic_weight": 0.0
+    },
+    "node_physics_proxy": {
+      "data.node_physics_proxy": true
+    },
+    "graph_physics_proxy": {
+      "data.graph_physics_proxy": true,
+      "model.graph_feature_dim": 1
+    },
+    "node_graph_physics_proxy": {
+      "data.node_physics_proxy": true,
+      "data.graph_physics_proxy": true,
+      "model.graph_feature_dim": 1
+    },
+    "structural_physics_virtual_rate_integral": {
+      "data.topology_features": "structural",
+      "data.node_physics_proxy": true,
+      "data.graph_physics_proxy": true,
+      "model.graph_feature_dim": 1,
+      "model.pooling": "volume_attention",
+      "model.use_virtual_node": true,
+      "model.output_parameterization": "positive_rate_integral",
+      "training.monotonic_weight": 0.0
+    },
+    "canonical_quat_edges": {
+      "data.edge_orientation_features": "canonical_quat",
+      "model.edge_input_dim": 14
+    },
+    "symmetry_orbit_edges": {
+      "data.edge_orientation_features": "symmetry_orbit",
+      "model.edge_input_dim": 24
+    },
+    "structural_physics_orbit_rate_integral": {
+      "data.topology_features": "structural",
+      "data.node_physics_proxy": true,
+      "data.graph_physics_proxy": true,
+      "data.edge_orientation_features": "symmetry_orbit",
+      "model.edge_input_dim": 24,
+      "model.graph_feature_dim": 1,
+      "model.pooling": "volume_attention",
+      "model.use_virtual_node": true,
+      "model.output_parameterization": "positive_rate_integral",
+      "training.monotonic_weight": 0.0
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "base_config": "original_baselines.json",
+  "seeds": [7, 42, 2026, 3407, 12345],
+  "experiments": {
+    "paper_corrected_gcn_paper_compatible": {
+      "data.remove_dummy": false,
+      "data.split_mode": "paper_point_kfold",
+      "data.filter_negative_response": true,
+      "data.normalization_scope": "all",
+      "data.split_seed": 123
+    },
+    "github_corrected_gcn_paper_compatible": {
+      "data.remove_dummy": false,
+      "data.split_mode": "paper_point_kfold",
+      "data.filter_negative_response": true,
+      "data.normalization_scope": "all",
+      "data.split_seed": 123,
+      "model.original_hidden1": 80,
+      "model.original_activation": "sigmoid",
+      "training.epochs": 1500,
+      "training.learning_rate": 0.0005
+    },
+    "paper_corrected_gcn_structure_holdout": {},
+    "github_corrected_gcn_structure_holdout": {
+      "model.original_hidden1": 80,
+      "model.original_activation": "sigmoid",
+      "training.epochs": 1500,
+      "training.learning_rate": 0.0005
+    }
+  }
+}

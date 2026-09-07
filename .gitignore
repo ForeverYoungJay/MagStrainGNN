@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+outputs/
+*.egg-info/
+.DS_Store
+logs/
+remote_logs/
+tmp/
+data/.edge_cache/
+*.pt
+*.pth
+*.ckpt
+*.out

@@ -1,0 +1,43 @@
+{
+  "base_config": "default.json",
+  "output_root": "outputs/mfpa",
+  "seeds": [7, 42, 2026, 3407, 12345],
+  "experiments": {
+    "node_graph_physics_proxy": {
+      "data.node_physics_proxy": true,
+      "data.graph_physics_proxy": true,
+      "model.graph_feature_dim": 1
+    },
+    "multi_field_cross_attention": {
+      "data.node_physics_proxy": true,
+      "data.graph_physics_proxy": true,
+      "model.architecture": "multi_field_gat",
+      "model.condition_local_on_field": false,
+      "model.graph_feature_dim": 1
+    },
+    "multi_field_cross_attention_field_self": {
+      "data.node_physics_proxy": true,
+      "data.graph_physics_proxy": true,
+      "model.architecture": "multi_field_gat",
+      "model.condition_local_on_field": false,
+      "model.field_self_attention": true,
+      "model.graph_feature_dim": 1
+    },
+    "proxy_anchored_residual_attention": {
+      "data.node_physics_proxy": true,
+      "data.graph_physics_proxy": true,
+      "model.architecture": "proxy_residual_fcda",
+      "model.graph_feature_dim": 1
+    },
+    "gcn_node_graph_proxy": {
+      "data.node_physics_proxy": true,
+      "data.graph_physics_proxy": true,
+      "model.message_passing": "gcn",
+      "model.use_edge_features": false,
+      "model.condition_local_on_field": false,
+      "model.pooling": "mean",
+      "model.condition_global_on_field": false,
+      "model.graph_feature_dim": 1
+    }
+  }
+}

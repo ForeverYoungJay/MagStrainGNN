@@ -1,0 +1,90 @@
+TY  - JOUR
+AU  - Dai, Minyi
+AU  - Demirel, Mehmet F.
+AU  - Liang, Yingyu
+AU  - Hu, Jia-Mian
+TI  - Graph neural networks for an accurate and interpretable prediction of the properties of polycrystalline materials
+T2  - npj Computational Materials
+PY  - 2021
+VL  - 7
+SP  - 103
+DO  - 10.1038/s41524-021-00574-w
+UR  - https://www.nature.com/articles/s41524-021-00574-w
+ER  -
+
+TY  - JOUR
+AU  - Hestroffer, Jonathan M.
+AU  - Charpagne, Marie-Agathe
+AU  - Latypov, Marat I.
+AU  - Beyerlein, Irene J.
+TI  - Graph neural networks for efficient learning of mechanical properties of polycrystals
+T2  - Computational Materials Science
+PY  - 2023
+VL  - 217
+SP  - 111894
+DO  - 10.1016/j.commatsci.2022.111894
+UR  - https://doi.org/10.1016/j.commatsci.2022.111894
+ER  -
+
+TY  - JOUR
+AU  - Hu, Guangyu
+AU  - Latypov, Marat I.
+TI  - AnisoGNN: Graph neural networks generalizing to anisotropic properties of polycrystals
+T2  - Computational Materials Science
+PY  - 2024
+VL  - 243
+SP  - 113121
+DO  - 10.1016/j.commatsci.2024.113121
+UR  - https://doi.org/10.1016/j.commatsci.2024.113121
+ER  -
+
+TY  - ELEC
+AU  - Sim, Gyu-Jang
+AU  - Lee, Myoung-Gyu
+AU  - Latypov, Marat I.
+TI  - FIP-GNN: Graph neural networks for scalable prediction of grain-level fatigue indicator parameters
+PY  - 2024
+DO  - 10.48550/arXiv.2406.08682
+UR  - https://arxiv.org/abs/2406.08682
+ER  -
+
+TY  - CONF
+AU  - Zaheer, Manzil
+AU  - Kottur, Satwik
+AU  - Ravanbakhsh, Siamak
+AU  - Poczos, Barnabas
+AU  - Salakhutdinov, Ruslan
+AU  - Smola, Alexander J.
+TI  - Deep Sets
+T2  - Advances in Neural Information Processing Systems
+PY  - 2017
+VL  - 30
+SP  - 3391
+EP  - 3401
+UR  - https://papers.nips.cc/paper/6931-deep-sets.pdf
+ER  -
+
+TY  - CONF
+AU  - Jain, Sarthak
+AU  - Wallace, Byron C.
+TI  - Attention is not Explanation
+T2  - Proceedings of NAACL-HLT
+PY  - 2019
+SP  - 3543
+EP  - 3556
+DO  - 10.18653/v1/N19-1357
+UR  - https://aclanthology.org/N19-1357/
+ER  -
+
+TY  - CONF
+AU  - Ying, Rex
+AU  - Bourgeois, Dylan
+AU  - You, Jiaxuan
+AU  - Zitnik, Marinka
+AU  - Leskovec, Jure
+TI  - GNNExplainer: Generating explanations for graph neural networks
+T2  - Advances in Neural Information Processing Systems
+PY  - 2019
+VL  - 32
+UR  - https://arxiv.org/abs/1903.03894
+ER  -

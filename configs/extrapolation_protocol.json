@@ -1,0 +1,42 @@
+{
+  "base_config": "default.json",
+  "output_root": "outputs/extrapolation",
+  "seeds": [7, 42, 2026, 3407, 12345],
+  "experiments": {
+    "fcda_proxy_double_ood_1000": {
+      "data.split_mode": "double_ood",
+      "data.validation_field": 800.0,
+      "data.test_field": 1000.0,
+      "data.node_physics_proxy": true,
+      "data.graph_physics_proxy": true,
+      "model.graph_feature_dim": 1
+    },
+    "gcn_proxy_double_ood_1000": {
+      "data.split_mode": "double_ood",
+      "data.validation_field": 800.0,
+      "data.test_field": 1000.0,
+      "data.node_physics_proxy": true,
+      "data.graph_physics_proxy": true,
+      "model.message_passing": "gcn",
+      "model.use_edge_features": false,
+      "model.condition_local_on_field": false,
+      "model.pooling": "mean",
+      "model.condition_global_on_field": false,
+      "model.graph_feature_dim": 1
+    },
+    "fcda_no_proxy_double_ood_1000": {
+      "data.split_mode": "double_ood",
+      "data.validation_field": 800.0,
+      "data.test_field": 1000.0
+    },
+    "deepsets_proxy_double_ood_1000": {
+      "data.split_mode": "double_ood",
+      "data.validation_field": 800.0,
+      "data.test_field": 1000.0,
+      "data.node_physics_proxy": true,
+      "data.graph_physics_proxy": true,
+      "model.architecture": "deepsets",
+      "model.graph_feature_dim": 1
+    }
+  }
+}

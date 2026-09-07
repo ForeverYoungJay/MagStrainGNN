@@ -1,0 +1,92 @@
+{
+  "base_config": "default.json",
+  "output_root": "outputs/canonical_proxy",
+  "seeds": [7, 42, 2026, 3407, 12345],
+  "experiments": {
+    "edge_angle_only_control": {},
+    "raw_quat_edges": {
+      "data.edge_orientation_features": "raw_quat",
+      "model.edge_input_dim": 14
+    },
+    "canonical_quat_edges": {
+      "data.edge_orientation_features": "canonical_quat",
+      "model.edge_input_dim": 14
+    },
+    "canonical_quat_node_proxy": {
+      "data.edge_orientation_features": "canonical_quat",
+      "data.node_physics_proxy": true,
+      "model.edge_input_dim": 14
+    },
+    "canonical_quat_graph_proxy": {
+      "data.edge_orientation_features": "canonical_quat",
+      "data.graph_physics_proxy": true,
+      "model.edge_input_dim": 14,
+      "model.graph_feature_dim": 1
+    },
+    "canonical_quat_node_graph_proxy": {
+      "data.edge_orientation_features": "canonical_quat",
+      "data.node_physics_proxy": true,
+      "data.graph_physics_proxy": true,
+      "model.edge_input_dim": 14,
+      "model.graph_feature_dim": 1
+    },
+    "node_graph_physics_proxy": {
+      "data.node_physics_proxy": true,
+      "data.graph_physics_proxy": true,
+      "model.graph_feature_dim": 1
+    },
+    "dimensionless_node_graph_proxy": {
+      "data.node_physics_proxy": true,
+      "data.graph_physics_proxy": true,
+      "data.physics_proxy_variant": "dimensionless",
+      "model.graph_feature_dim": 1
+    },
+    "shuffled_node_graph_proxy": {
+      "data.node_physics_proxy": true,
+      "data.graph_physics_proxy": true,
+      "data.node_physics_proxy_shuffle": "intra_graph",
+      "data.graph_physics_proxy_shuffle": "inter_graph",
+      "model.graph_feature_dim": 1
+    },
+    "shuffled_node_proxy_only": {
+      "data.node_physics_proxy": true,
+      "data.graph_physics_proxy": true,
+      "data.node_physics_proxy_shuffle": "intra_graph",
+      "model.graph_feature_dim": 1
+    },
+    "shuffled_graph_proxy_only": {
+      "data.node_physics_proxy": true,
+      "data.graph_physics_proxy": true,
+      "data.graph_physics_proxy_shuffle": "inter_graph",
+      "model.graph_feature_dim": 1
+    },
+    "proxy_only_mlp": {
+      "data.graph_physics_proxy": true,
+      "model.architecture": "proxy_mlp",
+      "model.graph_feature_dim": 1
+    },
+    "proxy_only_mlp_plus_size": {
+      "data.graph_physics_proxy": true,
+      "data.graph_size_features": true,
+      "model.architecture": "proxy_mlp",
+      "model.graph_feature_dim": 3
+    },
+    "gcn_node_graph_proxy": {
+      "data.node_physics_proxy": true,
+      "data.graph_physics_proxy": true,
+      "model.message_passing": "gcn",
+      "model.use_edge_features": false,
+      "model.condition_local_on_field": false,
+      "model.pooling": "mean",
+      "model.condition_global_on_field": false,
+      "model.graph_feature_dim": 1
+    },
+    "edge_gatv2_node_graph_proxy": {
+      "data.node_physics_proxy": true,
+      "data.graph_physics_proxy": true,
+      "model.condition_local_on_field": false,
+      "model.condition_global_on_field": false,
+      "model.graph_feature_dim": 1
+    }
+  }
+}

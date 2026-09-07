@@ -1,0 +1,33 @@
+{
+  "base_config": "default.json",
+  "seeds": [
+    7,
+    42,
+    2026,
+    3407,
+    12345
+  ],
+  "experiments": {
+    "fcda_gat_paper_point_kfold": {
+      "data.split_mode": "paper_point_kfold",
+      "data.filter_negative_response": true,
+      "data.normalization_scope": "all",
+      "data.split_seed": 123,
+      "training.batch_size": 32,
+      "training.monotonic_weight": 0.0,
+      "training.loss_weighting": "point",
+      "training.log_every": 10
+    },
+    "full_node_fcda_gat_paper_point_kfold": {
+      "data.include_degree": true,
+      "data.split_mode": "paper_point_kfold",
+      "data.filter_negative_response": true,
+      "data.normalization_scope": "all",
+      "data.split_seed": 123,
+      "training.batch_size": 32,
+      "training.monotonic_weight": 0.0,
+      "training.loss_weighting": "point",
+      "training.log_every": 10
+    }
+  }
+}

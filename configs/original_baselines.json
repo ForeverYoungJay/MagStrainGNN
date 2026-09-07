@@ -1,0 +1,53 @@
+{
+  "data": {
+    "root": "data",
+    "remove_dummy": true,
+    "include_degree": true,
+    "orientation_convention": "dream3d_bunge_zxz_passive",
+    "angle_unit": "radian",
+    "crystal_symmetry": "cubic-high-m-3m",
+    "split_seed": 42,
+    "train_fraction": 0.7,
+    "val_fraction": 0.15,
+    "representation": "original",
+    "split_mode": "structure",
+    "filter_negative_response": false,
+    "normalization_scope": "train",
+    "folds": 10,
+    "validation_fold": 8,
+    "test_fold": 9
+  },
+  "model": {
+    "architecture": "original_gcn",
+    "hidden_dim": 32,
+    "edge_dim": 16,
+    "field_dim": 16,
+    "heads": 4,
+    "layers": 2,
+    "dropout": 0.0,
+    "message_passing": "gcn",
+    "use_edge_features": false,
+    "condition_local_on_field": false,
+    "pooling": "mean",
+    "condition_global_on_field": false,
+    "max_nodes": 300,
+    "original_hidden1": 60,
+    "original_hidden2": 3,
+    "original_activation": "relu"
+  },
+  "training": {
+    "seed": 42,
+    "epochs": 2000,
+    "batch_size": 32,
+    "learning_rate": 0.0001,
+    "weight_decay": 0.0,
+    "monotonic_weight": 0.0,
+    "patience": 40,
+    "num_workers": 0,
+    "output_dir": "outputs/original-baseline",
+    "optimizer": "adam",
+    "use_early_stopping": false,
+    "loss_weighting": "point",
+    "log_every": 25
+  }
+}

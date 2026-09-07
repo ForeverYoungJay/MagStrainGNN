@@ -1,0 +1,43 @@
+{
+  "base_config": "default.json",
+  "output_root": "outputs/pgada",
+  "seeds": [7, 42, 2026, 3407, 12345],
+  "experiments": {
+    "node_graph_physics_proxy": {
+      "data.node_physics_proxy": true,
+      "data.graph_physics_proxy": true,
+      "model.graph_feature_dim": 1
+    },
+    "pgada_local_physics": {
+      "data.node_physics_proxy": true,
+      "data.graph_physics_proxy": true,
+      "model.graph_feature_dim": 1,
+      "model.physics_guided_local_attention": true
+    },
+    "pgada_local_global_physics": {
+      "data.node_physics_proxy": true,
+      "data.graph_physics_proxy": true,
+      "model.graph_feature_dim": 1,
+      "model.physics_guided_local_attention": true,
+      "model.pooling": "physics_query_attention"
+    },
+    "pgada_residual_adaptive": {
+      "data.node_physics_proxy": true,
+      "data.graph_physics_proxy": true,
+      "model.graph_feature_dim": 1,
+      "model.physics_guided_local_attention": true,
+      "model.residual_attention_prior": true,
+      "model.pooling": "physics_query_attention"
+    },
+    "gcn_node_graph_proxy": {
+      "data.node_physics_proxy": true,
+      "data.graph_physics_proxy": true,
+      "model.message_passing": "gcn",
+      "model.use_edge_features": false,
+      "model.condition_local_on_field": false,
+      "model.pooling": "mean",
+      "model.condition_global_on_field": false,
+      "model.graph_feature_dim": 1
+    }
+  }
+}
