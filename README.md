@@ -1,4 +1,28 @@
-# FCDA-GAT
+# MagStrainGNN
+
+**Predicting magnetostriction in Terfenol-D polycrystals from grain orientations, grain contacts and the applied magnetic field.**
+
+FCDA-GAT uses the field to weight messages between neighbouring grains and to pool grains into a single prediction. An optional physics proxy estimates each grain’s high-field response from its crystal orientation. Its volume-weighted average gives the model a reference scale for the whole polycrystal.
+
+![FCDA-GAT converts a polycrystal into a grain graph, conditions two attention stages on the magnetic field and evaluates transfer to new structures and fields.](manuscript/figures/figure1.png)
+
+*The grain section, attention weights and response points are schematic.* [Full figure caption](manuscript/figures/figure1_caption.md)
+
+## Selected results
+
+Mean test RMSE in **ppm** across five seeds on phase-field simulations of 492 microstructures. Lower is better. Each row uses a different test population. A dash indicates a comparison omitted here.
+
+| Prediction task | FCDA-GAT | FCDA-GAT + proxy | GCN + proxy | DeepSets + proxy |
+|---|---:|---:|---:|---:|
+| New structures, full curves | 254.1 | 211.5 | 209.2 | — |
+| Known structures, held-out field H = 800 | — | 80.8 | 123.6 | — |
+| New structures, H = 1000 after training at H ≤ 800 | 227.4 | 122.7 | 131.2 | 124.7 |
+
+Adding the proxy reduced FCDA-GAT’s high-field extrapolation error by **46%**. The gap to GCN with the same proxy was smaller. FCDA-GAT had lower RMSE in all five extrapolation splits, though the reported 95% bootstrap interval for the difference included zero. On full curves for new structures, GCN with the proxy had slightly lower mean error.
+
+[Per-seed results](manuscript/results_summary.json) · [Extrapolation protocol](configs/extrapolation_protocol.json) · [Model implementation](fcda_gat/model.py)
+
+## 项目概览
 
 Field-Conditioned Dual-Attention Polycrystal GNN（FCDA-GAT）把当前的 492 个多晶结构直接组织成“图 + 整条磁场响应曲线”，无需重新运行相场模拟。
 
